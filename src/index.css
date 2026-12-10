@@ -1,1 +1,166 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.neon-red-button {
+  box-shadow:
+    0 0 24px rgba(239, 68, 68, 0.7),
+    0 0 56px rgba(220, 38, 38, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.neon-red-button:hover {
+  box-shadow:
+    0 0 32px rgba(239, 68, 68, 0.92),
+    0 0 76px rgba(220, 38, 38, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.neon-input-glow:focus {
+  box-shadow:
+    0 0 0 1px rgba(239, 68, 68, 0.9),
+    0 0 28px rgba(239, 68, 68, 0.32),
+    0 0 10px rgba(255, 255, 255, 0.14);
+}
+
+.neon-white-text {
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.45),
+    0 0 42px rgba(239, 68, 68, 0.45);
+}
+
+.neon-check-ring {
+  box-shadow:
+    0 0 34px rgba(239, 68, 68, 0.5),
+    0 0 70px rgba(255, 255, 255, 0.18),
+    inset 0 0 24px rgba(239, 68, 68, 0.22);
+}
+
+@keyframes holo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes holo-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scan-red {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes scan-green {
+  0% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+.animate-holo-spin {
+  animation: holo-spin 9s linear infinite;
+}
+
+.animate-holo-spin-reverse {
+  animation: holo-spin-reverse 6s linear infinite;
+}
+
+.animate-scan-red {
+  animation: scan-red 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-scan-green {
+  animation: scan-green 2.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 102, 0.05) 0px,
+    rgba(0, 255, 102, 0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@keyframes terminal-cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-terminal-cursor {
+  animation: terminal-cursor-blink 0.85s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-holo-spin,
+  .animate-holo-spin-reverse,
+  .animate-scan-red,
+  .animate-scan-green,
+  .animate-terminal-cursor {
+    animation: none;
+  }
+}

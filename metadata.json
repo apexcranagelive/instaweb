@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Booyah Shield — Free Fire ID Unban Request Portal",
+  "description": "Premium gaming-themed Free Fire ID unban request intake, real-time portal tracking, and secure admin review dashboard.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

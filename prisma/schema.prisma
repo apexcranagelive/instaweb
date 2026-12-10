@@ -1,0 +1,70 @@
+// Prisma schema for PostgreSQL production deployments
+// Run: npx prisma migrate deploy
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RequestStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+model UnbanRequest {
+  id         String        @id @default(uuid())
+  requestId  String        @unique @map("request_id")
+  uid        String        @db.VarChar(15)
+  nickname   String        @default("") @db.VarChar(32)
+  region     String        @db.VarChar(64)
+  issueType  String        @map("issue_type") @db.VarChar(120)
+  details    String        @default("") @db.VarChar(500)
+  status     RequestStatus @default(PENDING)
+  adminNote  String        @default("") @map("admin_note") @db.VarChar(500)
+  createdAt  DateTime      @default(now()) @map("created_at")
+  updatedAt  DateTime      @updatedAt @map("updated_at")
+
+  activityLogs AdminActivityLog[]
+
+  @@index([uid])
+  @@index([status])
+  @@index([createdAt])
+  @@map("unban_requests")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  username     String   @unique @db.VarChar(64)
+  passwordHash String   @map("password_hash")
+  salt         String
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  activityLogs AdminActivityLog[]
+
+  @@map("admin_users")
+}
+
+model AdminActivityLog {
+  id              String        @id @default(uuid())
+  timestamp       DateTime      @default(now())
+  adminUsername   String        @map("admin_username") @db.VarChar(64)
+  adminUserId     String?       @map("admin_user_id")
+  action          String        @db.VarChar(64)
+  targetRequestId String?       @map("target_request_id") @db.VarChar(32)
+  requestRefId    String?       @map("request_ref_id")
+  details         String        @db.VarChar(500)
+
+  adminUser    AdminUser?    @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+  unbanRequest UnbanRequest? @relation(fields: [requestRefId], references: [id], onDelete: SetNull)
+
+  @@index([timestamp])
+  @@index([targetRequestId])
+  @@map("admin_activity_logs")
+}

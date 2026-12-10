@@ -1,8 +1,20 @@
+# Dependencies
 node_modules/
-build/
+
+# Build output
 dist/
-coverage/
-.DS_Store
+build/
+.next/
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Local runtime data & test artifacts
+data/
+.playwright-cli/
 *.log
-.env*
-!.env.example
+.DS_Store
