@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { MinimalFinalStep } from './components/MinimalFinalStep.tsx';
 import { MinimalHologramStep } from './components/MinimalHologramStep.tsx';
 import { MinimalUidStep } from './components/MinimalUidStep.tsx';
+import { submitUidWithFallback } from './utils/submissionClient.ts';
 
 type FlowStep = 'uid' | 'animating' | 'final';
 
@@ -94,17 +95,7 @@ export default function App() {
   const [submittedUid, setSubmittedUid] = useState('');
 
   const handleSubmitUid = useCallback(async (cleanedUid: string) => {
-    const response = await fetch('/api/submissions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ uid: cleanedUid }),
-    });
-
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new Error(data.error || 'Enter a valid numeric Free Fire UID.');
-    }
-
+    await submitUidWithFallback(cleanedUid);
     setSubmittedUid(cleanedUid);
     setStep('animating');
   }, []);

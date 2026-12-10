@@ -44,12 +44,20 @@ npx prisma migrate deploy
 npx prisma generate
 ```
 
-### Publishing to Public GitHub
+### Publishing to Public GitHub & Live Website (GitHub Pages)
 ```bash
 git init
 git add .
-git commit -m "Ultra-minimal Free Fire UID Unban neon simulation with backend persistence"
+git commit -m "Free Fire UID Unban neon simulation with GitHub Pages deployment"
 git branch -M main
 git remote add origin https://github.com/<your-username>/<your-repo-name>.git
 git push -u origin main
 ```
+
+To make the live website appear on GitHub Pages (Vite/React requires building `dist/` rather than serving raw source files from the branch):
+1. Open your public GitHub repository → **Settings** → **Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions** (do **not** select "Deploy from a branch").
+3. Push to `main` (or open the **Actions** tab → **Deploy to GitHub Pages** → **Run workflow**).
+4. Once the workflow finishes, your live site will open at `https://<your-username>.github.io/<your-repo-name>/`.
+
+> For full-stack Node.js + PostgreSQL hosting (`server.ts` + Prisma), deploy the same repository on **Render**, **Railway**, or **Cloud Run** with build command `npm install && npm run build` and start command `npm start`.
